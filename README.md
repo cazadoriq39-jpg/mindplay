@@ -18,9 +18,9 @@ También puedes servir la carpeta con cualquier servidor estático local. El pri
 2. Sube **el contenido de esta carpeta** al nivel raíz del repositorio (`index.html`, `app.js`, `manifest.json`, etc.). Incluye la carpeta oculta `.github/workflows`.
 3. En el repositorio, abre **Settings → Pages** y elige **GitHub Actions** como origen.
 4. La acción de este proyecto publicará automáticamente al subir a `main`. Espera a que el flujo termine en la pestaña **Actions**; GitHub mostrará una dirección como `https://TU-USUARIO.github.io/mindplay/`.
-5. Abre ese enlace en el celular. Android/Chrome ofrece instalar desde el botón de MindPlay o el menú del navegador. En Windows/Edge o Chrome usa el botón **Instalar** o el icono de instalación de la barra.
+5. Abre ese enlace en el celular. Android/Chrome ofrece instalar desde el botón de MindPlay o el menú del navegador. En Windows/Edge o Chrome usa el botón **Instalar app** o el icono de instalación de la barra.
 
-Para actualizar, sube los archivos nuevos al mismo repositorio. El service worker tiene una versión de caché (`mindplay-v2`); al publicar una revisión, cambia ese identificador y los parámetros de versión de `index.html` para que los dispositivos descarguen el contenido actualizado.
+Para actualizar, sube los archivos nuevos al mismo repositorio. El service worker tiene una versión de caché (`mindplay-v3`); al publicar una revisión, cambia ese identificador y los parámetros de versión de `index.html` para que los dispositivos descarguen el contenido actualizado.
 
 ## Instalar en iPhone o iPad
 
@@ -44,5 +44,5 @@ Los perfiles son locales a cada navegador y dispositivo. La clasificación no es
 
 ## Descarga del ZIP
 
-Con el repositorio en GitHub, puedes descargar el código fuente como ZIP desde [esta dirección](https://github.com/cazadoriq39-jpg/mindplay/archive/refs/heads/main.zip) o desde **Code → Download ZIP**. El botón **Descargar** de la aplicación lleva al mismo archivo. La PWA se instala desde la URL pública de Pages con el menú compatible del navegador.
+Con el repositorio en GitHub, puedes descargar el código fuente como ZIP desde [esta dirección](https://github.com/cazadoriq39-jpg/mindplay/archive/refs/heads/main.zip) o desde **Code → Download ZIP**. La aplicación se instala desde la URL pública de Pages con el botón **Instalar app** y el flujo compatible del navegador. No se descarga un archivo ZIP para instalarla.
 
