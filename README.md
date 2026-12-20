@@ -20,7 +20,7 @@ También puedes servir la carpeta con cualquier servidor estático local. El pri
 4. La acción de este proyecto publicará automáticamente al subir a `main`. Espera a que el flujo termine en la pestaña **Actions**; GitHub mostrará una dirección como `https://TU-USUARIO.github.io/mindplay/`.
 5. Abre ese enlace en el celular. Android/Chrome ofrece instalar desde el botón de MindPlay o el menú del navegador. En Windows/Edge o Chrome usa el botón **Instalar** o el icono de instalación de la barra.
 
-Para actualizar, sube los archivos nuevos al mismo repositorio. El service worker tiene una versión de caché (`mindplay-v1`); si publicas una revisión, cambia ese identificador en `service-worker.js` para que los dispositivos descarguen el contenido actualizado.
+Para actualizar, sube los archivos nuevos al mismo repositorio. El service worker tiene una versión de caché (`mindplay-v2`); al publicar una revisión, cambia ese identificador y los parámetros de versión de `index.html` para que los dispositivos descarguen el contenido actualizado.
 
 ## Instalar en iPhone o iPad
 
