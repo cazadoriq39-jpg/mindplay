@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11132d"><meta name="description" content="MindPlay: entrena tu mente con juegos cortos de memoria, lógica y velocidad.">
+  <link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>MindPlay – Entrena tu mente</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#inicio" aria-label="MindPlay inicio"><span class="brand-icon">✦</span><span>mind<span class="brand-accent">play</span><small>ENTRENA TU MENTE</small></span></a>
+    <div class="profile-mini"><div class="avatar" id="avatar">M</div><div><strong id="sideName">Jugador</strong><small>Perfil local</small></div><button class="icon-button" id="editProfile" aria-label="Editar nombre">✎</button></div>
+    <nav class="nav"><span class="nav-label">MENÚ</span><button class="nav-item active" data-view="inicio"><span>⌂</span> Inicio</button><button class="nav-item" data-view="juegos"><span>▦</span> Juegos</button><button class="nav-item" data-view="clasificacion"><span>♜</span> Clasificación</button></nav>
+    <div class="sidebar-bottom"><div class="offline-note"><span class="online-dot"></span><span>Listo para jugar<br><small>También sin conexión</small></span></div><button id="installBtn" class="install-btn" hidden>⇩ &nbsp; Instalar MindPlay</button><div class="side-foot">Hecho para mentes curiosas ✨</div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-brand" data-view="inicio">✦ mind<span>play</span></button><div class="crumb">Tu espacio de entrenamiento <span>·</span> <strong id="dateLabel"></strong></div><a class="top-download" href="https://github.com/cazadoriq39-jpg/mindplay/archive/refs/heads/main.zip" aria-label="Descargar el proyecto ZIP">↓ Descargar</a><button id="topInstall" class="top-install" hidden>⇩ Instalar</button><div class="top-avatar" id="topAvatar">M</div></header>
+    <section id="view-inicio" class="view active-view">
+      <div class="hero"><div class="hero-copy"><div class="eyebrow"><span class="spark">✦</span> TU GIMNASIO MENTAL</div><h1>Una mente fuerte<br>se entrena <em>jugando.</em></h1><p>Unos minutos al día pueden marcar la diferencia. ¿Qué reto eliges hoy?</p><button class="primary-btn" data-play="memory">Empezar a jugar <span>→</span></button></div><div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="brain">🧠</div><div class="float-card fc1">✦ <small>+120 pts</small></div><div class="float-card fc2">⚡</div><div class="float-card fc3">◎</div><div class="art-ring"></div></div></div>
+      <div class="section-head"><div><div class="eyebrow muted">TU PROGRESO</div><h2>¡Vas por buen camino!</h2></div><button class="text-btn" data-view="clasificacion">Ver clasificación →</button></div>
+      <div class="stats-grid"><article class="stat-card"><div class="stat-icon purple">✦</div><div><small>Puntos totales</small><strong id="totalPoints">0</strong><span class="stat-hint">Cada reto cuenta</span></div><div class="stat-decoration">✧</div></article><article class="stat-card"><div class="stat-icon blue">◉</div><div><small>Juegos completados</small><strong id="gamesDone">0</strong><span class="stat-hint">Sigue sumando</span></div><div class="stat-decoration">◌</div></article><article class="stat-card"><div class="stat-icon amber">♛</div><div><small>Mejor racha</small><strong id="bestStreak">0 <i>días</i></strong><span class="stat-hint">Vuelve mañana</span></div><div class="stat-decoration">✧</div></article></div>
+      <div class="section-head games-section-head"><div><div class="eyebrow muted">ELIGE TU RETO</div><h2>Juegos para tu mente</h2></div><button class="text-btn" data-view="juegos">Ver todos →</button></div>
+      <div class="game-grid" id="homeGames"></div>
+      <div class="bottom-grid"><section class="panel"><div class="panel-title"><div><div class="eyebrow muted">TU ACTIVIDAD</div><h3>Últimas partidas</h3></div><span class="tiny-pill">LOCAL</span></div><div id="recentList" class="recent-list"></div></section><section class="panel streak-panel"><div class="streak-top"><div><div class="eyebrow muted">PEQUEÑOS PASOS</div><h3>La constancia suma</h3><p>Entrena un poco cada día para mantener activa tu racha.</p></div><div class="streak-emoji">🔥</div></div><div class="week-row" id="weekRow"></div></section></div>
+    </section>
+    <section id="view-juegos" class="view"><div class="page-heading"><div class="eyebrow muted">CUATRO FORMAS DE PENSAR</div><h1>Elige tu siguiente reto</h1><p>Partidas cortas, progreso real. Escoge una dificultad y empieza.</p></div><div class="game-grid game-grid-large" id="allGames"></div></section>
+    <section id="view-clasificacion" class="view"><div class="page-heading"><div class="eyebrow muted">RÉCORDS DE ESTE DISPOSITIVO</div><h1>Clasificación</h1><p>Una tabla compartida entre los perfiles guardados en este navegador.</p></div><section class="panel leaderboard"><div class="leader-head"><span>#</span><span>JUGADOR</span><span>PARTIDAS</span><span>PUNTOS</span></div><div id="leaderRows"></div><p class="local-disclaimer">Los resultados se guardan solo en este dispositivo. La tabla no se sincroniza por internet.</p></section></section>
+  </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" hidden><section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><header class="modal-head"><div><div id="modalKicker" class="eyebrow muted">RETO MENTAL</div><h2 id="modalTitle">Juego</h2></div><button id="closeGame" class="close-btn" aria-label="Cerrar">×</button></header><div id="gameBody"></div></section></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js" defer></script>
+</body></html>
